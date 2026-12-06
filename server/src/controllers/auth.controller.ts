@@ -8,7 +8,8 @@ export const signUp = async (
   req: Request<unknown, unknown, signUpInput>,
   res: Response,
 ) => {
-  const { name, email, password, university, year, faculty } = req.body;
+  const { name, email, password, university, year, semester, faculty } =
+    req.body;
 
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
@@ -23,7 +24,15 @@ export const signUp = async (
   const hashPassword = await bcrypt.hash(password, salt);
 
   const newUser = await prisma.user.create({
-    data: { name, email, password: hashPassword, university, year, faculty },
+    data: {
+      name,
+      email,
+      password: hashPassword,
+      university,
+      year,
+      semester,
+      faculty,
+    },
     omit: { password: true },
   });
   const token = generateToken(newUser.id);

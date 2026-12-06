@@ -1,9 +1,11 @@
 import type { Request, Response } from "express";
 import type {
+  getNotesDescInput,
   getTopNotesInput,
   newNoteInput,
 } from "../validators/note.validator.ts";
 import { prisma } from "../config/database.ts";
+
 export const newNote = async (
   req: Request<any, any, newNoteInput>,
   res: Response,
@@ -52,17 +54,22 @@ export const getTopNotes = async (
   res: Response,
 ) => {
   const { subjectId, semester } = req.query;
-  const user = req.user!;
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
   const topNotes = await prisma.note.findMany({
     where: {
       uploadedBy: {
-        university: user.university,
-        year: user.year,
-        faculty: user.faculty,
+        university: req.user.university,
+        year: req.user.year,
+        faculty: req.user.faculty,
       },
       subject: {
-        year: user.year,
-        faculty: user.faculty,
+        year: req.user.year,
+        faculty: req.user.faculty,
       },
       semester: semester,
       subjectId: subjectId,
@@ -74,5 +81,38 @@ export const getTopNotes = async (
     success: true,
     message: "Top notes retrieved successfully",
     data: topNotes,
+  });
+};
+export const getNotesDesc = async (
+  req: Request<any, any, any, getNotesDescInput>,
+  res: Response,
+) => {
+  const { semester, subjectId } = req.query;
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
+  const notes = await prisma.note.findMany({
+    where: {
+      uploadedBy: {
+        university: req.user.university,
+        year: req.user.year,
+        faculty: req.user.faculty,
+      },
+      subject: {
+        year: req.user.year,
+        faculty: req.user.faculty,
+      },
+      semester: semester,
+      subjectId: subjectId,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+  return res.status(200).json({
+    success: true,
+    message: "Notes retrieved successfully!",
+    data: notes,
   });
 };

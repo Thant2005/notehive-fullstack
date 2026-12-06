@@ -38,5 +38,14 @@ export const getTopNotesSchema = z.object({
   params: z.unknown().optional(),
   body: z.unknown().optional(),
 });
+export const getNotesSchema = z.object({
+  query: z.object({
+    subjectId: z.coerce.string(),
+    semester: z.enum(["Semester1", "Semester2"]),
+  }),
+  params: z.unknown().optional(),
+  body: z.unknown().optional(),
+});
 export type getTopNotesInput = z.infer<typeof getTopNotesSchema>["query"];
+export type getNotesDescInput = z.infer<typeof getNotesSchema>["query"];
 export type newNoteInput = z.infer<typeof newNoteSchema>["body"];

@@ -11,7 +11,10 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-
+enum semesterType{
+  Semester1
+  Semester2
+}
 model User{
   id String @id @default(uuid())
   name String
@@ -19,6 +22,7 @@ model User{
   password String
   university String
   year Int
+  semester semesterType 
   faculty String
   reputation Int @default(0)
   createdAt DateTime @default(now())
@@ -27,10 +31,7 @@ model User{
   comments Comment[]
 @@map("users")
 }
-enum semesterType{
-  Semester1
-  Semester2
-}
+
 model Subject{
   id String @id @default(cuid())
   name String
@@ -51,7 +52,7 @@ model Note{
   fileSize Int
   images String[]
   tags String[]
-  semester semesterType
+  semester semesterType 
   score Int @default(0)
   downloadCount Int @default(0)
   viewCount Int @default(0)

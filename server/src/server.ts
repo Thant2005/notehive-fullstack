@@ -5,6 +5,7 @@ import express from "express";
 import authRouter from "./routes/auth.routes.ts";
 import noteRouter from "./routes/note.routes.ts";
 import cors from "cors";
+import commentRouter from "./routes/comment.routes.ts";
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(cookieParser());
 app.use(cors());
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/notes", noteRouter);
+app.use("/api/v1/notes/:noteId/comments", commentRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "hello world" });

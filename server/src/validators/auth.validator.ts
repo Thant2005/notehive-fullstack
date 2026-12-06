@@ -12,7 +12,10 @@ export const signUpSchema = z.object({
       .max(20, { error: "Password must not exceed 20 characters" }),
     university: z.string({ error: "University is required" }),
     year: z.coerce.number({ error: "Year must be number" }),
-    faculty: z.string(),
+    semester: z.enum(["Semester1", "Semester2"], {
+      error: "Semester must either Semester1 or Semester2",
+    }),
+    faculty: z.string({ error: "Fauclty is required" }),
   }),
 });
 export const signInSchema = z.object({
