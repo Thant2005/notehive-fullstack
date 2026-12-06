@@ -2,7 +2,7 @@ import type { NextFunction, Response, Request } from "express";
 import jwt from "jsonwebtoken";
 import { prisma } from "../config/database.ts";
 import type { User } from "../generated/prisma/client.ts";
-
+import "dotenv";
 type SafeUser = Omit<User, "password">;
 interface jwtPayload {
   userId: string;
@@ -30,7 +30,10 @@ const authorize = async (req: Request, res: Response, next: NextFunction) => {
         message: "Unauthorized",
       });
     }
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as jwtPayload;
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT secret is not defined in env");
+    }
+    const decoded = jwt.verify(token, process.env.JWT_SECRET) as jwtPayload;
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId },
     });

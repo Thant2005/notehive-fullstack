@@ -237,7 +237,7 @@ function NoteList() {
   return (
     <div className="max-w-200 px-4 mx-auto space-y-5 ">
       {notes?.map((note) => (
-        <SingleNote note={note} />
+        <SingleNote key={note.id} note={note} />
       ))}
     </div>
   );

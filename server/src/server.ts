@@ -4,15 +4,17 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import authRouter from "./routes/auth.routes.ts";
 import noteRouter from "./routes/note.routes.ts";
+import cors from "cors";
 
 const app = express();
 
 const PORT = process.env.PORT || 3005;
 app.use(express.json());
 app.use(cookieParser());
-
+app.use(cors());
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/notes", noteRouter);
+
 app.get("/", (req, res) => {
   res.json({ message: "hello world" });
 });

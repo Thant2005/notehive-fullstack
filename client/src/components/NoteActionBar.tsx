@@ -1,7 +1,9 @@
 import { Clock, Plus } from "lucide-react";
 import { NavLink } from "react-router";
+import { useAuthContext } from "../contexts/authContext";
 
 function NoteActionBar() {
+  const { logout } = useAuthContext();
   return (
     <div className="px-4 py-6 max-w-200 mx-auto">
       <div className="flex items-center justify-between">
@@ -33,6 +35,9 @@ function NoteActionBar() {
           <Clock size={13} className="mb-0.5" />
           Latest Notes
         </NavLink>
+        <button onClick={logout} className="text-white bg-primary p-2 ">
+          Logout
+        </button>
       </div>
     </div>
   );

@@ -1,11 +1,14 @@
 import { Menu, Search } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
 import Logo from "./utils/Logo";
+import { useAuthContext } from "../contexts/authContext";
 
 interface HeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
 }
 function Header({ setIsOpen }: HeaderProps) {
+  const { user } = useAuthContext();
+  console.log(user);
   return (
     <header className="max-w-full flex justify-between items-center bg-surface/80 backdrop-blur-lg border-l border-b border-l-line border-b-line py-3 px-3 md:px-6">
       <div className="flex items-center gap-2">

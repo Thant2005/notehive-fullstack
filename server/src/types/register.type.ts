@@ -6,3 +6,7 @@ export interface RegisterType {
   faculty: string;
   year: number;
 }
+export enum semesterType {
+  Semester1,
+  Semester2,
+}

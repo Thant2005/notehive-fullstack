@@ -1,12 +1,15 @@
 import { MessageCircle, ThumbsDown, ThumbsUp } from "lucide-react";
 import PdfIcon from "../assets/icon-pdf.svg";
+import Sample from "../assets/sample.png";
 import type { Note } from "../types/type";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
+
 function SingleNote({ note }: { note: Note }) {
   dayjs.extend(relativeTime);
   const fileUrl = note.fileUrl.split("/").pop();
   const fileType = fileUrl?.split(".").pop();
+
   return (
     <div className="bg-surface rounded-xl border border-line p-6 flex flex-col space-y-3">
       <div>
@@ -28,24 +31,29 @@ function SingleNote({ note }: { note: Note }) {
       </div>
       <div className="w-full overflow-hidden">
         {!!note.images?.length ? (
-          <img className="rounded-xl" src={note?.images[0]} alt="" />
+          <div className="w-full overflow-hidden rounded-lg">
+            <img src={Sample} alt="" />
+          </div>
         ) : (
-          <div className="w-full flex gap-1 items-center bg-canvas rounded-lg border border-line px-2 py-1">
-            <div className="w-8 h-8 p-2 rounded-md bg-primary-soft flex items-center justify-center">
-              <img src={PdfIcon} className="w-6 h-6  " alt="" />
+          <div className="w-full  flex justify-between items-center bg-canvas rounded-lg border border-line px-2 py-1">
+            <div className="flex items-center gap-1.5">
+              <div className="w-10 p-2 rounded-md bg-primary-soft flex items-center justify-center">
+                <img src={PdfIcon} className="w-full" />
+              </div>
+              <div>
+                <p>{fileUrl}</p>
+                {/* <p>
+                  {note.fileSize} . {fileType}
+                </p> */}
+              </div>
             </div>
-            <div>
-              <p>{fileUrl}</p>
-              <p>
-                {note.fileSize} . {fileType}
-              </p>
-            </div>
-            <button className="bg-white shadow-md rounded-md hover:bg-surface hover:font-bold ml-60 px-3 py-1">
+            <button className="bg-white shadow-md rounded-md hover:bg-surface hover:font-semibold px-3 py-1">
               Preview
             </button>
           </div>
         )}
       </div>
+
       <div className="border-b-2 border-line"></div>
       <div className="flex items-center gap-5 text-muted">
         <div className="px-5 py-1 rounded-lg bg-surface-subtle  cursor-pointer hover:bg-muted/20 flex items-center gap-1">

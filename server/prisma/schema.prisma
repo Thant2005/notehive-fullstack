@@ -19,7 +19,7 @@ model User{
   password String
   university String
   year Int
-  faculty String?
+  faculty String
   reputation Int @default(0)
   createdAt DateTime @default(now())
   notes Note[]
@@ -27,7 +27,10 @@ model User{
   comments Comment[]
 @@map("users")
 }
-
+enum semesterType{
+  Semester1
+  Semester2
+}
 model Subject{
   id String @id @default(cuid())
   name String
@@ -35,7 +38,6 @@ model Subject{
   faculty String
   year Int
   createdAt DateTime @default(now())
-
   notes Note[]
   @@map("subjects")
 }
@@ -44,24 +46,25 @@ model Note{
   userId String
   subjectId String
   title String 
-  fileUrl String
+  fileUrl String?
   fileType String
   fileSize Int
   images String[]
   tags String[]
-  semester String
-  upVoteCount Int
-  downVoteCount Int
+  semester semesterType
   score Int @default(0)
   downloadCount Int @default(0)
   viewCount Int @default(0)
   createdAt DateTime @default(now())
 
-  uploadedBy User @relation(fields: [userId],references: [id])
-  subject Subject @relation(fields: [subjectId],references: [id])
+  uploadedBy User @relation(fields: [userId],references: [id],onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId],references: [id],onDelete: Cascade)
 
   votes Vote[]
   comments Comment[]
+  @@index([score])
+  @@index([userId])
+  @@index([createdAt])
   @@map("notes")
 }
 
@@ -69,15 +72,18 @@ model Vote{
   id String @id @default(cuid())
   noteId String
   userId String
-  type String //up or down
+  type voteType //up or down
   createdAt DateTime @default(now())
-  note Note @relation(fields: [noteId],references: [id])
-  user User @relation(fields: [userId],references: [id])
+  note Note @relation(fields: [noteId],references: [id],onDelete: Cascade)
+  user User @relation(fields: [userId],references: [id],onDelete: Cascade)
 
   @@unique([userId,noteId])
   @@map("votes")
 }
-
+enum voteType{
+  up
+  down
+}
 model Comment{
   id String @id @default(cuid())
   text String
@@ -87,10 +93,10 @@ model Comment{
   noteId String
   createdAt DateTime @default(now())
   parentComment Comment? @relation("CommentReplies",fields: [parentId],references: [id])
-  relies Comment[]  @relation("CommentReplies")
+  replies Comment[]  @relation("CommentReplies")
 
-  user User @relation(fields: [userId],references: [id])
-  note Note @relation(fields: [noteId],references: [id])
+  user User @relation(fields: [userId],references: [id],onDelete: Cascade)
+  note Note @relation(fields: [noteId],references: [id],onDelete: Cascade)
 
 @@map("comments")
 }
